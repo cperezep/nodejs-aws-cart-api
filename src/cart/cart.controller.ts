@@ -17,7 +17,8 @@ import { AppRequest, getUserIdFromRequest } from '../shared';
 import { calculateCartTotal } from './models-rules';
 import { CartService } from './services';
 import { Cart } from './models';
-import { CreateOrderDto, PutCartPayload } from 'src/order/type';
+
+import { CreateOrderDto, PutCartPayload } from '@/order/type';
 
 @Controller('api/profile/cart')
 export class CartController {

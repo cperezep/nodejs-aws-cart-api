@@ -2,7 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { Cart, CartStatuses } from '../models';
-import { PutCartPayload } from 'src/order/type';
+import { PutCartPayload } from '@/order/type';
 
 import { CartEntity, CartItemEntity, CartStatus } from '../entities';
 
