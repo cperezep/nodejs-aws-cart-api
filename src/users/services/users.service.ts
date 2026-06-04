@@ -10,21 +10,14 @@ export class UsersService {
     this.users = {};
   }
 
-  findOne(name: string): User {
-    for (const id in this.users) {
-      if (this.users[id].name === name) {
-        return this.users[id];
-      }
-    }
-    return;
+  findOne(name: string): User | undefined {
+    return Object.values(this.users).find(user => user.name === name);
   }
 
   createOne({ name, password }: User): User {
     const id = randomUUID();
-    const newUser = { id, name, password };
+    this.users[id] = { id, name, password };
 
-    this.users[id] = newUser;
-
-    return newUser;
+    return this.users[id];
   }
 }

@@ -1,5 +1,81 @@
 # nodejs-aws-cart-api
 
+## Task 8 Setup (Lambda + API Gateway + RDS)
+
+This repository includes:
+
+- NestJS cart API code in `src/`
+- A separate CDK project in `cdk/`
+
+### 1. Install dependencies
+
+```bash
+npm install
+cd cdk && npm install && cd ..
+```
+
+### 2. Configure environment
+
+Create `.env` from `env.example` and update values:
+
+```bash
+cp env.example .env
+```
+
+Required values for deployment/runtime:
+
+- `DB_NAME`
+- `DB_USERNAME`
+- `PRODUCT_SERVICE_URL` (your products API base URL)
+
+CDK will generate and manage DB password in AWS Secrets Manager and pass it to Lambda.
+
+### 3. Build and synth
+
+```bash
+npm run build
+cd cdk && npm run build && npm run synth && cd ..
+```
+
+### 4. Deploy stack
+
+```bash
+cd cdk
+npm run bootstrap
+npm run deploy -- CartServiceStack
+```
+
+Deployment outputs include:
+
+- `ApiUrl` (cart API Gateway URL)
+- `DbEndpoint`
+- `DbSecretArn`
+
+### 5. Cart API endpoints
+
+- `GET /api/profile/cart`
+- `PUT /api/profile/cart`
+- `DELETE /api/profile/cart`
+- `PUT /api/profile/cart/order`
+- `GET /api/profile/cart/order`
+- `GET /api/profile/cart/total`
+
+## Frontend Integration
+
+In the frontend repository, set:
+
+```bash
+VITE_CART_API_ENDPOINT=<ApiUrl-without-trailing-slash>/api
+```
+
+Example:
+
+```bash
+VITE_CART_API_ENDPOINT=https://xxxx.execute-api.eu-west-1.amazonaws.com/prod/api
+```
+
+The frontend cart hooks use this endpoint for cart interactions.
+
 ## Installation
 
 ```bash
